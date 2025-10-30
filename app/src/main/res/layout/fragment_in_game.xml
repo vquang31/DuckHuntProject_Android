@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/background"
+    tools:context=".ui.GameFragment.InGameFragment">
+
+
+    <!-- Grass dưới cùng -->
+
+    <ImageView
+        android:id="@+id/cursorImageView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/cursor"
+        android:elevation="5dp"
+        android:visibility="gone"/>
+
+    <ImageView
+        android:id="@+id/duckImageView"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:elevation="0dp"
+        android:src="@drawable/duck_0"
+        android:adjustViewBounds="true"
+        android:scaleType="fitCenter"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintWidth_percent="0.1" />
+
+
+    <ImageView
+        android:id="@+id/grassImageView"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:elevation="1dp"
+        android:scaleType="fitXY"
+        android:src="@drawable/grass"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHeight_percent="0.35"
+        app:layout_constraintHorizontal_bias="1.0"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/topGuide"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.02" />
+
+
+    <!-- Guideline right cách 5% -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/rightGuide"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.98" />
+    <!-- Pause button (góc phải trên, cách 5%) -->
+    <Button
+        android:id="@+id/pauseButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@color/transparent"
+        android:fontFamily="@font/pixelify_sans_bold"
+        android:text="| |"
+        android:textColor="@color/black"
+        android:textSize="@dimen/text_medium"
+        app:layout_constraintTop_toTopOf="@id/topGuide"
+        app:layout_constraintEnd_toEndOf="@id/rightGuide" />
+
+    <!-- Round text (giữa, dưới cùng màn hình trên Grass) -->
+    <TextView
+
+        android:id="@+id/roundTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:elevation="5dp"
+        android:text="@string/text_round_in_game"
+        android:textSize="@dimen/text_extra_large"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+    <!-- Guideline cách đáy 5% -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/bottomGuide"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.91" />
+
+    <!-- Duck box (giữa dưới màn hình, cách 5% bottom) -->
+
+
+    <!-- Bullet box (trái duckBox cách 5%) -->
+
+    <ImageView
+        android:id="@+id/duckBoxImageView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:elevation="2dp"
+        android:src="@drawable/duck_box"
+        app:layout_constraintBottom_toTopOf="@id/bottomGuide"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintHorizontal_bias="0.498"
+        app:layout_constraintStart_toStartOf="parent" />
+
+    <ImageView
+        android:id="@+id/bulletBoxImageView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/bullet_box"
+        android:elevation="2dp
+"
+        app:layout_constraintBottom_toBottomOf="@id/duckBoxImageView"
+        app:layout_constraintEnd_toStartOf="@id/duckBoxImageView"
+        app:layout_constraintHorizontal_bias="0"
+        android:layout_marginEnd="16dp" />
+
+    <!-- Score box (phải duckBox, cách ngoài cùng 5%) -->
+    <ImageView
+        android:elevation="2dp"
+        android:id="@+id/scoreBoxImageView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:src="@drawable/score_box"
+        app:layout_constraintBottom_toBottomOf="@id/duckBoxImageView"
+        app:layout_constraintStart_toEndOf="@id/duckBoxImageView"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginEnd="16dp" />
+
+    <!-- Score text (trên scoreBox, cùng chiều cao) -->
+
+
+
+    <TextView
+        android:id="@+id/scoreTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:layout_marginEnd="12dp"
+        android:elevation="3dp"
+        android:gravity="center"
+        android:text="0"
+        android:textColor="@color/white"
+        android:textSize="@dimen/text_extra_large"
+        app:layout_constraintEnd_toEndOf="@+id/scoreBoxImageView"
+        app:layout_constraintTop_toTopOf="@id/scoreBoxImageView" />
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/grassGuide"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.7" />
+
+    <ImageView
+        android:id="@+id/bullet1ImageView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_marginTop="8dp"
+        android:elevation="3dp"
+        android:src="@drawable/bullet"
+        app:layout_constraintStart_toStartOf="@+id/bulletBoxImageView"
+        app:layout_constraintTop_toTopOf="@+id/bulletBoxImageView" />
+
+    <ImageView
+        android:id="@+id/bullet2ImageView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="7dp"
+        android:elevation="3dp"
+        android:src="@drawable/bullet"
+        app:layout_constraintStart_toEndOf="@+id/bullet1ImageView"
+        app:layout_constraintTop_toTopOf="@+id/bullet1ImageView" />
+
+    <ImageView
+        android:id="@+id/bullet3ImageView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="7dp"
+        android:elevation="3dp"
+        android:src="@drawable/bullet"
+        app:layout_constraintStart_toEndOf="@+id/bullet2ImageView"
+        app:layout_constraintTop_toTopOf="@+id/bullet1ImageView" />
+
+    <ImageView
+        android:id="@+id/statusDuckImageView1"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="100dp"
+        android:layout_marginTop="10dp"
+        android:elevation="4dp"
+        android:src="@drawable/duck_status_0"
+        app:layout_constraintStart_toStartOf="@+id/duckBoxImageView"
+        app:layout_constraintTop_toTopOf="@+id/duckBoxImageView"
+        android:visibility="visible"/>
+
+    <ImageView
+        android:id="@+id/statusDuckImageView2"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:elevation="4dp"
+        android:src="@drawable/duck_status_0"
+        app:layout_constraintStart_toEndOf="@+id/statusDuckImageView1"
+        app:layout_constraintTop_toTopOf="@+id/duckBoxImageView"
+        android:visibility="visible"/>
+
+    <ImageView
+        android:id="@+id/statusDuckImageView3"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:elevation="4dp"
+        android:src="@drawable/duck_status_0"
+        app:layout_constraintStart_toEndOf="@+id/statusDuckImageView2"
+        app:layout_constraintTop_toTopOf="@+id/duckBoxImageView"
+        android:visibility="visible"/>
+
+    <ImageView
+        android:id="@+id/statusDuckImageView4"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:elevation="4dp"
+        android:src="@drawable/duck_status_0"
+        app:layout_constraintStart_toEndOf="@+id/statusDuckImageView3"
+        app:layout_constraintTop_toTopOf="@+id/duckBoxImageView"
+        android:visibility="visible"/>
+
+    <ImageView
+        android:id="@+id/statusDuckImageView5"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:elevation="4dp"
+        android:src="@drawable/duck_status_0"
+        app:layout_constraintStart_toEndOf="@+id/statusDuckImageView4"
+        app:layout_constraintTop_toTopOf="@+id/duckBoxImageView"
+        android:visibility="visible"/>
+
+    <ImageView
+        android:id="@+id/statusDuckImageView6"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:elevation="4dp"
+        android:src="@drawable/duck_status_0"
+        app:layout_constraintStart_toEndOf="@+id/statusDuckImageView5"
+        app:layout_constraintTop_toTopOf="@+id/duckBoxImageView"
+        android:visibility="visible"/>
+
+    <ImageView
+        android:id="@+id/statusDuckImageView7"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:elevation="4dp"
+        android:src="@drawable/duck_status_0"
+        app:layout_constraintStart_toEndOf="@+id/statusDuckImageView6"
+        app:layout_constraintTop_toTopOf="@+id/duckBoxImageView"
+        android:visibility="visible"/>
+
+    <ImageView
+        android:id="@+id/statusDuckImageView8"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:elevation="4dp"
+        android:src="@drawable/duck_status_0"
+        app:layout_constraintStart_toEndOf="@+id/statusDuckImageView7"
+        app:layout_constraintTop_toTopOf="@+id/duckBoxImageView"
+        android:visibility="visible"/>
+
+    <ImageView
+        android:id="@+id/statusDuckImageView9"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:elevation="4dp"
+        android:src="@drawable/duck_status_0"
+        app:layout_constraintStart_toEndOf="@+id/statusDuckImageView8"
+        app:layout_constraintTop_toTopOf="@+id/duckBoxImageView"
+        android:visibility="visible"/>
+    <ImageView
+        android:id="@+id/statusDuckImageView10"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:elevation="4dp"
+        android:src="@drawable/duck_status_0"
+        app:layout_constraintStart_toEndOf="@+id/statusDuckImageView9"
+        app:layout_constraintTop_toTopOf="@+id/duckBoxImageView"
+        android:visibility="visible"/>
+
+    <!--    <ImageView-->
+<!--        android:id="@+id/imageView"-->
+<!--        android:layout_width="wrap_content"-->
+<!--        android:layout_height="wrap_content"-->
+<!--        android:src="@drawable/dog_2"-->
+<!--        tools:layout_editor_absoluteX="393dp"-->
+<!--        tools:layout_editor_absoluteY="171dp" />-->
+    <!-- Pause Fragment -->
+<!--    <FrameLayout-->
+<!--        android:id="@+id/pauseGame_fragment"-->
+<!--        android:layout_width="match_parent"-->
+<!--        android:layout_height="match_parent"-->
+<!--        tools:layout_editor_absoluteX="0dp"-->
+<!--        tools:layout_editor_absoluteY="0dp"></FrameLayout>-->
+
+</androidx.constraintlayout.widget.ConstraintLayout>

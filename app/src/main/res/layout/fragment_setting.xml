@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/information_table">
+
+    <!-- Exit Button -->
+    <Button
+        android:id="@+id/exitButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/exit_text"
+        android:textSize="@dimen/text_extra_extra_large"
+        android:background="@color/transparent"
+        android:textColor="@color/black"
+        app:layout_constraintTop_toTopOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_margin="@dimen/margin_large" />
+
+    <!-- ================== GUIDELINES ================== -->
+    <!-- Master volume ở 20% -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_master"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.25" />
+
+    <!-- Background Music ở 35% -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_bgm"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.5" />
+
+    <!-- Sound FX ở 50% -->
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/guideline_sfx"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.72019464" />
+
+    <!-- ================== MASTER ================== -->
+    <TextView
+        android:id="@+id/masterLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/master_volume"
+        android:textSize="@dimen/text_extra_large"
+        android:textColor="@color/purple_500"
+        app:layout_constraintTop_toTopOf="@id/guideline_master"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="@dimen/margin_large" />
+
+    <SeekBar
+        android:id="@+id/masterSeekBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:max="@integer/volume_max"
+        android:progress="@integer/volume_default"
+        app:layout_constraintTop_toBottomOf="@id/masterLabel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="@dimen/margin_large"
+        android:layout_marginEnd="@dimen/margin_large" />
+
+    <!-- ================== BACKGROUND MUSIC ================== -->
+    <TextView
+        android:id="@+id/bgmLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/background_music"
+        android:textSize="@dimen/text_extra_large"
+        android:textColor="@color/purple_500"
+        app:layout_constraintTop_toTopOf="@id/guideline_bgm"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="@dimen/margin_large" />
+
+    <SeekBar
+        android:id="@+id/bgmSeekBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:max="@integer/volume_max"
+        android:progress="@integer/volume_default"
+        app:layout_constraintTop_toBottomOf="@id/bgmLabel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="@dimen/margin_large"
+        android:layout_marginEnd="@dimen/margin_large" />
+
+    <!-- ================== SOUND FX ================== -->
+    <TextView
+        android:id="@+id/sfxLabel"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/sound_fx"
+        android:textSize="@dimen/text_extra_large"
+        android:textColor="@color/purple_500"
+        app:layout_constraintTop_toTopOf="@id/guideline_sfx"
+        app:layout_constraintStart_toStartOf="parent"
+        android:layout_marginStart="@dimen/margin_large" />
+
+    <SeekBar
+        android:id="@+id/sfxSeekBar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:max="@integer/volume_max"
+        android:progress="@integer/volume_default"
+        app:layout_constraintTop_toBottomOf="@id/sfxLabel"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginStart="@dimen/margin_large"
+        android:layout_marginEnd="@dimen/margin_large" />
+
+</androidx.constraintlayout.widget.ConstraintLayout>

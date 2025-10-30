@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<!--    text size -->
+    <dimen name="text_extra_extra_small">6sp</dimen>
+    <dimen name="text_extra_small">10sp</dimen>"
+    <dimen name="text_small">12sp</dimen>
+    <dimen name="text_medium">16sp</dimen>
+    <dimen name="text_large">20sp</dimen>
+    <dimen name="text_extra_large">24sp</dimen>
+    <dimen name="text_extra_extra_large">32sp</dimen>"
+<!-- padding -->
+
+    <dimen name="padding_small">4dp</dimen>
+    <dimen name="padding_medium">8dp</dimen>
+    <dimen name="padding_large">16dp</dimen>
+
+
+    <dimen name="exit_button_size">40dp</dimen>
+
+    <dimen name="margin_small"> 8dp</dimen>
+    <dimen name="margin_normal">16dp</dimen>
+    <dimen name="margin_large">24dp</dimen>
+    <dimen name="margin_extra_large">32dp</dimen>
+    <dimen name="margin_extra_extra_large">48dp</dimen>
+
+
+</resources>

@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+xmlns:app="http://schemas.android.com/apk/res-auto"
+xmlns:tools="http://schemas.android.com/tools"
+android:layout_width="match_parent"
+android:layout_height="match_parent"
+tools:context=".ui.popup.ScoreBoardFragment"
+    android:background="@drawable/information_table">
+
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/topGuide"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        app:layout_constraintGuide_percent="0.25" />
+    <androidx.constraintlayout.widget.Guideline
+        android:id="@+id/verticalGuide"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        app:layout_constraintGuide_percent="0.1" />
+    <Button
+        android:id="@+id/exitButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/exit_text"
+        android:textSize="@dimen/text_extra_extra_large"
+        android:background="@color/transparent"
+        android:textColor="@color/black"
+        app:layout_constraintBottom_toTopOf="@id/topGuide"
+        app:layout_constraintEnd_toEndOf="parent"
+        android:layout_marginRight="@dimen/margin_normal"
+        />
+
+    <Button
+        android:id="@+id/hardModeBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@color/transparent"
+        android:text="@string/select_mode_hard"
+        android:textColor="@color/black"
+        android:textSize="@dimen/text_medium"
+        app:layout_constraintBottom_toBottomOf="@+id/topGuide"
+        app:layout_constraintEnd_toStartOf="@+id/exitButton" />
+    <Button
+        android:id="@+id/normalModeBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@color/transparent"
+        android:text="@string/select_mode_normal"
+        android:textColor="@color/black"
+        android:textSize="@dimen/text_medium"
+        app:layout_constraintBottom_toBottomOf="@+id/topGuide"
+        app:layout_constraintEnd_toStartOf="@+id/hardModeBtn" />
+    <Button
+        android:id="@+id/easyModeBtn"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:background="@color/transparent"
+        android:text="@string/select_mode_easy"
+        android:textColor="@color/black"
+        android:textSize="@dimen/text_medium"
+        app:layout_constraintBottom_toBottomOf="@+id/topGuide"
+        app:layout_constraintEnd_toStartOf="@+id/normalModeBtn" />
+
+
+
+    <TextView
+        android:id="@+id/historyTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/scoreBoard_title"
+        android:textColor="@color/black"
+        android:textSize="@dimen/text_extra_extra_large"
+        app:layout_constraintBottom_toTopOf="@id/topGuide"
+        app:layout_constraintStart_toStartOf="@+id/verticalGuide" />
+
+        <Button
+        android:id="@+id/previousTableButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="&lt;"
+        android:textColor="@color/black"
+        android:background="@color/transparent"
+        android:textSize="@dimen/text_extra_extra_large"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <Button
+        android:id="@+id/nextTableButton"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="@color/black"
+        android:background="@color/transparent"
+        android:text="&gt;"
+        android:textSize="@dimen/text_extra_extra_large"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <TableLayout
+        android:id="@+id/scoreBoardTable"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintTop_toBottomOf="@id/topGuide"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintStart_toEndOf="@id/previousTableButton"
+        app:layout_constraintEnd_toStartOf="@id/nextTableButton"
+        android:stretchColumns="0,1,2,3"
+        android:layout_marginBottom="@dimen/text_extra_extra_large">
+
+        <TableRow android:layout_weight="1">
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:text="@string/rank_scoreBoard" android:gravity="center" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="4" android:text="@string/name_scoreBoard" android:gravity="center" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="3" android:text="@string/score_scoreBoard" android:gravity="center" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2" android:text="@string/round_scoreBoard" android:gravity="center" />
+        </TableRow>
+
+        <TableRow android:id="@+id/row1" android:layout_weight="1">
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="4" android:gravity="center" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="3" android:gravity="center" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2" android:gravity="center" />
+        </TableRow>
+
+        <TableRow android:id="@+id/row2" android:layout_weight="1">
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="4" android:gravity="center" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="3" android:gravity="center" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2" android:gravity="center" />
+        </TableRow>
+
+        <TableRow android:id="@+id/row3" android:layout_weight="1">
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="4" android:gravity="center" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="3" android:gravity="center" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2" android:gravity="center" />
+        </TableRow>
+
+        <TableRow android:id="@+id/row4" android:layout_weight="1">
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"  android:gravity="center" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="4"  android:gravity="center" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="3"  android:gravity="center" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2"  android:gravity="center" />
+        </TableRow>
+
+        <TableRow android:id="@+id/row5" android:layout_weight="1">
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="4" android:gravity="center" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="3" android:gravity="center" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2" android:gravity="center" />
+        </TableRow>
+
+        <TableRow android:id="@+id/row6" android:layout_weight="1">
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1" android:gravity="center" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="4" android:gravity="center" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="3" android:gravity="center" />
+            <TextView android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="2" android:gravity="center" />
+        </TableRow>
+    </TableLayout>
+
+    <TextView
+        android:id="@+id/numberPageTextView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginEnd="@dimen/margin_extra_extra_large"
+        android:layout_marginBottom="@dimen/margin_extra_extra_large"
+        android:text="@string/number_page"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent" />
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
